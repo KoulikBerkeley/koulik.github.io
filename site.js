@@ -33,6 +33,7 @@ if(page==='home'){
   ['2026','Paper on reinforcement learning strategies and cognitive flexibility published in <i>Obesity</i>.'],
   ['Nov 2025','Visiting scholar in the Department of Mathematics, National University of Singapore, hosted by Subhro Ghosh.'],
   ['2025','Two papers in the <i>Annals of Statistics</i>: semi-parametric inference with adaptive data, and near-optimal inference in adaptive linear regression.'],
+  ['2025','Awarded 1.5 million credits of compute through an NSF ACCESS allocation.'],
   ['2025','<i>PICS</i>, a sequential approach to optimal designs for non-linear models, published in <i>Technometrics</i>.'],
   ['2025','Invited talks at ICSDS Seville, the IMS Young Mathematical Scientists Forum (NUS), IISc Bangalore, Microsoft Research Bangalore and Eco-Stat Tokyo.'],
   ['2025','Budhaditya Halder and Samya Praharaj join the group as PhD students.'],

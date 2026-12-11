@@ -26,7 +26,7 @@ if(page==='home'){
   ['Nov 2026','Wilks Memorial Seminar, Princeton University.'],
   ['Jul 2026','Invited talk at the IMS Annual Meeting, Salzburg.'],
   ['Apr 2026','Statistics Seminar, Cornell University.'],
-  ['2026','<a href="https://arxiv.org/abs/2609.39274">Adaptive inference for functionals of M-estimands</a>, joint with James Leiner, accepted at NeurIPS 2026.'],
+  ['2026','<a href="https://arxiv.org/abs/2609.39274">Adaptive inference for functionals of M-estimands</a> accepted at NeurIPS 2026.'],
   ['2026','<i>Design stability in adaptive experiments: Implications for treatment effect estimation</i> published in <i>Biometrika</i>.'],
   ['2026','Mufang Ying completed his PhD and joins Microsoft.'],
   ['2026','<a href="https://arxiv.org/abs/2606.00913">Bandit simulation for average reward inference</a> accepted at a NeurIPS 2026 workshop.'],

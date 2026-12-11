@@ -34,7 +34,7 @@ if(page==='home'){
   ['2025','Two papers in the <i>Annals of Statistics</i>: semi-parametric inference with adaptive data, and near-optimal inference in adaptive linear regression.'],
   ['2025','<i>PICS</i>, a sequential approach to optimal designs for non-linear models, published in <i>Technometrics</i>.'],
   ['2025','Invited talks at ICSDS Seville, the IMS Young Mathematical Scientists Forum (NUS), IISc Bangalore, Microsoft Research Bangalore and Eco-Stat Tokyo.'],
-  ['2025','Budhaditya Halder, Samya Praharaj and Ishan Sengupta join the group as PhD students.'],
+  ['2025','Budhaditya Halder and Samya Praharaj join the group as PhD students.'],
   ['2023','Two papers accepted at NeurIPS 2023.'],
   ['2023','NSF grant DMS-2311304, <i>Trustworthy Reinforcement Learning: Inference, Reproducibility, and Adaptivity</i>.'],
  ];
@@ -86,7 +86,7 @@ if(page==='pubs'){
   if(p.u)acc.push(`<a href="${esc(p.u)}">${p.t==='c'?'Conference version':'Journal version'}</a>`);
   if(p.ax)acc.push(`<a href="https://arxiv.org/abs/${esc(p.ax)}">arXiv</a>`);
   const ab=p.ax&&ABS[p.ax];
-  return `<li><span class="yr">${p.y}</span><div><span class="pt">${esc(p.ti)}</span><span class="au">${me(p.au)}</span><br><span class="ve">${p.v}</span><div class="tgrow"><span class="tg">${sort==='topic'?tshort[p.t]:topics[p.k]}</span></div><div class="lk">${acc.length?`<span class="acc">Access: ${acc.join(' <span class="sep">|</span> ')}</span>`:''}${ab?`<button type="button" class="abt" aria-expanded="false">Abstract<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:''}</div>${ab?`<p class="abs" hidden>${ab}</p>`:''}</div></li>`;
+  return `<li><div><span class="pt">${esc(p.ti)}</span><span class="au">${me(p.au)}</span><br><span class="ve">${p.v}</span><div class="tgrow"><span class="tg">${sort==='topic'?tshort[p.t]:topics[p.k]}</span></div><div class="lk">${acc.length?`<span class="acc">Access: ${acc.join(' <span class="sep">|</span> ')}</span>`:''}${ab?`<button type="button" class="abt" aria-expanded="false">Abstract<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:''}</div>${ab?`<p class="abs" hidden>${ab}</p>`:''}</div></li>`;
  };
  $('pubs').addEventListener('click',e=>{
   const b=e.target.closest('.abt');if(!b)return;
@@ -101,8 +101,7 @@ if(page==='pubs'){
   let gs;
   if(sort==='type')gs=Object.keys(types).map(g=>[types[g],list.filter(p=>p.t===g)]);
   else if(sort==='topic')gs=Object.keys(topics).map(g=>[topics[g],list.filter(p=>p.k===g).sort((a,b)=>(b.y||0)-(a.y||0))]);
-  else{const ys=[...new Set(list.map(p=>p.y||'Under review'))].sort((a,b)=>(b==='Under review')-(a==='Under review')||b-a);gs=ys.map(y=>[String(y),list.filter(p=>(p.y||'Under review')===y)])}
-  const html=gs.filter(([,r])=>r.length).map(([h,r])=>`<div class="pubgrp"><h3>${h} <small>(${r.length})</small></h3><ol class="pubs${sort==='year'?' noyr':''}">${r.map(row).join('')}</ol></div>`).join('');
+  const html=gs.filter(([,r])=>r.length).map(([h,r])=>`<div class="pubgrp"><h3>${h} <small>(${r.length})</small></h3><ol class="pubs">${r.map(row).join('')}</ol></div>`).join('');
   $('pubs').innerHTML=html||'<p class="empty">No publications match that search.</p>';
  };
  document.querySelectorAll('.sort button').forEach(b=>b.addEventListener('click',()=>{
@@ -120,21 +119,25 @@ if(page==='pubs'){
 }
 
 if(page==='group'){
- const card=([n,s,x])=>`<div><b>${n}</b><span>${s}</span>${x?`<em>${x}</em>`:''}</div>`;
+ /* [name, line, highlight, link] */
+ const card=([n,s,x,u])=>`<div><b>${u?`<a href="${u}">${n}</a>`:n}</b>${s?`<span>${s}</span>`:''}${x?`<em>${x}</em>`:''}</div>`;
  $('phd').innerHTML=[
-  ['Suvrojit Ghosh','PhD, 2022–present','Next: postdoctoral researcher, Purdue University'],
-  ['Budhaditya Halder','PhD, 2025–present'],
-  ['Samya Praharaj','PhD, 2025–present'],
-  ['Ishan Sengupta','PhD, 2025–present'],
+  ['Ishan Sengupta','PhD, 2024–present','','https://statistics.rutgers.edu/people-pages/graduate-students/fourth-year-graduate-student/711-ishan-sengupta'],
+  ['Budhaditya Halder','PhD, 2025–present','','https://www.linkedin.com/in/budhaditya-halder-258238228/'],
+  ['Samya Praharaj','PhD, 2025–present','','https://sprstat-23.quarto.pub/a-random-walk-through-statistics/about.html'],
  ].map(card).join('');
- $('alum').innerHTML=[['Mufang Ying','PhD, 2022–2026','Now at Microsoft']].map(card).join('');
+ $('alum').innerHTML=[
+  ['Mufang Ying','PhD, 2022–2026','Now at Microsoft','https://www.linkedin.com/in/david-ying-statistics/'],
+  ['Suvrojit Ghosh','PhD, 2022–2026','Now postdoc, Purdue University','https://sites.google.com/view/suvrojitghosh/'],
+ ].map(card).join('');
  $('ms').innerHTML=[
-  ['Jiayue Chen','The Chinese University of Hong Kong, Shenzhen'],
-  ['Saikat Sengupta','Indian Statistical Institute'],
-  ['Shubhayan Pan','Indian Statistical Institute'],
-  ['Soham Chatterjee','Indian Statistical Institute'],
-  ['Souvik Roy','Indian Statistical Institute'],
-  ['Koustav Chowdhury','Indian Statistical Institute'],
+  ['Jiayue Chen','CUHK-Shenzhen','Now master\'s student in Math, UPenn','https://www.linkedin.com/in/jiayue-chen-737888358/'],
+  ['Saikat Sengupta','Indian Statistical Institute','Now PhD student, Duke University','https://scholars.duke.edu/person/Saikat.Sengupta'],
+  ['Shubhayan Pan','Indian Statistical Institute','Now PhD student, Rutgers University','https://www.linkedin.com/in/shubhayan-pan-562230224/'],
+  ['Koustav Chowdhury','Indian Statistical Institute','','https://www.linkedin.com/in/koustav-chowdhury-314028240/'],
+  ['Souvik Roy','Indian Statistical Institute','','https://www.linkedin.com/in/souvik-roy-5a2782250/'],
+  ['Ritwick Pal','Indian Statistical Institute','','https://www.linkedin.com/in/ritwick-pal-8a754922b/'],
+  ['Soham Chatterjee','Indian Statistical Institute','','https://www.linkedin.com/in/soham-chatterjee-7784a82a8/'],
  ].map(card).join('');
 }
 

@@ -8,7 +8,7 @@ Static site (no build step). Upload all files to the root of the GitHub Pages re
 | `publications.html` | Publications with type filter, search, sort by type/year/topic, abstracts |
 | `group.html` | PhD students, alumni, master's and undergraduate students |
 | `teaching.html` | Courses taught |
-| `style.css` | All styling, including dark (default) and light themes |
+| `style.css` | All styling, including light (default) and dark themes |
 | `site.js` | Menu, footer, theme toggle, and the content lists (news, publications, students, courses) |
 | `abstracts.js` | Paper abstracts from arXiv, keyed by arXiv id |
 | `image1.jpg` | Profile photo |

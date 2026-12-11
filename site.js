@@ -12,10 +12,11 @@ document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap"><span>©
 const tb=$('theme');
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-const label=()=>{const l=root.dataset.theme==='light';tb.innerHTML=l?MOON:SUN;tb.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');tb.title=tb.getAttribute('aria-label')};
+const eff=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const label=()=>{const l=eff()==='light';tb.innerHTML=l?MOON:SUN;tb.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');tb.title=tb.getAttribute('aria-label')};
 label();
 tb.addEventListener('click',()=>{
- root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
+ root.dataset.theme=eff()==='light'?'dark':'light';
  try{localStorage.setItem('kk-theme',root.dataset.theme)}catch(e){}
  label();
 });
@@ -41,7 +42,10 @@ if(page==='home'){
   ['2023','Two papers accepted at NeurIPS 2023.'],
   ['2023','NSF grant DMS-2311304, <i>Trustworthy Reinforcement Learning: Inference, Reproducibility, and Adaptivity</i>.'],
  ];
- $('news').innerHTML=news.map(([d,t])=>`<li><time>${d}</time><span>${t}</span></li>`).join('');
+ const li=([d,t])=>`<li><time>${d}</time><span>${t}</span></li>`;
+ $('news').innerHTML=news.slice(0,7).map(li).join('');
+ if(news.length>7)$('oldnews').innerHTML=`<summary>Earlier news</summary><ul class="news">${news.slice(7).map(li).join('')}</ul>`;
+ else $('oldnews').remove();
  const topics=[
   ['Inference with adaptive data','Uncertainty quantification when the data-collection rule depends on past observations: bandits, sequential designs and adaptive experiments.'],
   ['Reinforcement learning','Algorithm design and policy evaluation, with instance-dependent guarantees.'],

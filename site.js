@@ -71,6 +71,7 @@ if(page==='pubs'){
   {t:'c',y:2018,k:'l',ti:"Theoretical guarantees for EM under misspecified Gaussian mixture models",au:"Dwivedi, R., Ho, N., Khamaru, K., Wainwright, M. J., Jordan, M. I.",v:"NeurIPS 2018",u:'https://papers.nips.cc/paper/2018/hash/acc21473c4525b922286130ffbfe00b5-Abstract.html',ax:''},
   {t:'c',y:2026,k:'a',ti:"Adaptive inference for functionals of M-estimands",au:"Leiner, J., Bibaut, A., Kallus, N., Ramdas, A., Khamaru, K.",v:"NeurIPS 2026; arXiv:2609.39274",u:'',ax:'2609.39274'},
   {t:'c',y:2026,k:'a',ti:"Bandit simulation for average reward inference",au:"Praharaj, S., Chang, C.-Y., Khamaru, K., Zhang, K. W.",v:"NeurIPS 2026 Workshop; arXiv:2606.00913",u:'',ax:'2606.00913'},
+  {t:'p',y:2026,k:'a',ti:"Stability and robustness via regularization: Bandit inference via regularized stochastic mirror descent",au:"Halder, B., Sengupta, I., Chowdhury, K., Khamaru, K.",v:"arXiv:2603.10184",u:'',ax:'2603.10184'},
   {t:'p',y:2026,k:'a',ti:"Efficient inference after directionally stable adaptive experiments",au:"Shen, Z., Zenati, H., Kallus, N., Gretton, A., Khamaru, K., Bibaut, A.",v:"arXiv:2602.21478",u:'',ax:'2602.21478'},
   {t:'p',y:2025,k:'a',ti:"Avoiding the price of adaptivity: Inference in linear contextual bandits via stability",au:"Praharaj, S., Khamaru, K.",v:"arXiv:2512.20368",u:'',ax:'2512.20368'},
   {t:'p',y:2025,k:'a',ti:"On instability of minimax optimal optimism-based bandit algorithms",au:"Praharaj, S., Khamaru, K.",v:"arXiv:2511.18750",u:'',ax:'2511.18750'},

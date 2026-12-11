@@ -23,7 +23,7 @@ tb.addEventListener('click',()=>{
 /* home */
 if(page==='home'){
  const news=[
-  ['Nov 2026','Visiting scholar in the Department of Mathematics, National University of Singapore, hosted by Subhro Ghosh.'],
+  ['Nov 2026','Wilks Memorial Seminar, Princeton University.'],
   ['Jul 2026','Invited talk at the IMS Annual Meeting, Salzburg.'],
   ['Apr 2026','Statistics Seminar, Cornell University.'],
   ['2026','<i>Design stability in adaptive experiments: Implications for treatment effect estimation</i> published in <i>Biometrika</i>.'],
@@ -31,6 +31,7 @@ if(page==='home'){
   ['2026','New preprint: <a href="https://arxiv.org/abs/2606.00913">Bandit simulation for average reward inference</a>.'],
   ['2026','New preprint: <a href="https://arxiv.org/abs/2602.21478">Efficient inference after directionally stable adaptive experiments</a>.'],
   ['2026','Paper on reinforcement learning strategies and cognitive flexibility published in <i>Obesity</i>.'],
+  ['Nov 2025','Visiting scholar in the Department of Mathematics, National University of Singapore, hosted by Subhro Ghosh.'],
   ['2025','Two papers in the <i>Annals of Statistics</i>: semi-parametric inference with adaptive data, and near-optimal inference in adaptive linear regression.'],
   ['2025','<i>PICS</i>, a sequential approach to optimal designs for non-linear models, published in <i>Technometrics</i>.'],
   ['2025','Invited talks at ICSDS Seville, the IMS Young Mathematical Scientists Forum (NUS), IISc Bangalore, Microsoft Research Bangalore and Eco-Stat Tokyo.'],

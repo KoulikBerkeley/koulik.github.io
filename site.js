@@ -7,7 +7,7 @@ const root=document.documentElement;
 /* nav + footer, shared by every page */
 const links=[['index.html','Home','home'],['publications.html','Publications','pubs'],['group.html','Group','group'],['teaching.html','Teaching','teach']];
 document.body.insertAdjacentHTML('afterbegin',`<nav aria-label="Site"><div class="wrap"><a class="home" href="index.html">Koulik Khamaru</a><div class="scroll">${links.map(([h,t,k])=>`<a href="${h}"${k===page?' aria-current="page"':''}>${t}</a>`).join('')}</div><button id="theme" type="button"></button></div></nav>`);
-document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap"><span>Research supported by NSF grant DMS-2311304 and NSF ACCESS allocation MTH250062.</span><span>© ${new Date().getFullYear()} Koulik Khamaru · Licensed under the MIT License</span></div></footer>`);
+document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap"><span>© ${new Date().getFullYear()} Koulik Khamaru · Licensed under the MIT License</span></div></footer>`);
 
 const tb=$('theme');
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>';

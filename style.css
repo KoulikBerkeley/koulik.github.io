@@ -36,6 +36,7 @@ nav .scroll a[aria-current=page]{color:var(--heroink);box-shadow:inset 0 -2px 0 
 .role span{color:var(--heromute);display:block;font-size:16px}
 .bio{color:var(--heroink);opacity:.88;max-width:64ch;margin:20px 0 0}
 .bio a{color:var(--herolink)}
+.funding{color:var(--heromute);max-width:64ch;margin:12px 0 0;font-size:15.5px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btns+.btns{margin-top:10px}
 .btns a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--btnline);color:var(--heroink);text-decoration:none;font-weight:500;transition:background .2s,border-color .2s,color .2s}
